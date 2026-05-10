@@ -1,0 +1,13 @@
+{% extends 'todo_app/base.html' %}
+
+{% block content %}
+<h2>{% if object %}Upravit kategorii{% else %}Přidat novou kategorii{% endif %}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Uložit</button>
+    <a href="{% url 'category_list' %}">Zpět</a>
+</form>
+
+{% endblock %}

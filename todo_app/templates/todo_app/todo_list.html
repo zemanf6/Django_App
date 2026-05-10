@@ -1,0 +1,33 @@
+{% extends 'todo_app/base.html' %}
+
+{% block content %}
+<a href="{% url 'todo_create' %}">+ Přidat úkol</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Název</th>
+            <th>Akce</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for todo in object_list %}
+            <tr>
+                <td>{{ todo.name }}</td>
+                <td>
+                    <a href="{% url 'todo_edit' todo.id %}">Upravit</a>
+                    <form method="post" action="{% url 'todo_delete' todo.id %}">
+                        {% csrf_token %}
+                        <button type="submit" onclick="return confirm('Opravdu smazat?')">Smazat</button>
+                    </form>
+                </td>
+            </tr>
+
+        {% empty %}
+        <tr><td colspan="3">Žádné úkoly</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo App</title>
+</head>
+<body>
+  <h1>Todo aplikace</h1>
+
+  <nav>
+      <a href="{% url 'todo_list' %}">Úkoly</a>
+      <a href="{% url 'category_list' %}">Kategorie</a>
+  </nav>
+
+  {% block content %}{% endblock %}
+</body>
+</html>
